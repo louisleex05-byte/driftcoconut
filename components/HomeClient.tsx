@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
 import PartnerStrip from "@/components/PartnerStrip";
-import SearchForm from "@/components/SearchForm";
-import TripPlanner from "@/components/TripPlanner";
-import ShopeeEssentialsCallout from "@/components/ShopeeEssentialsCallout";
-import EsimStrip from "@/components/EsimStrip";
+// Below-the-fold blocks are code-split so their JavaScript stays out of the
+// first-paint path. They are still server-rendered, so there is no layout shift.
+const SearchForm = dynamic(() => import("@/components/SearchForm"));
+const TripPlanner = dynamic(() => import("@/components/TripPlanner"));
+const ShopeeEssentialsCallout = dynamic(() => import("@/components/ShopeeEssentialsCallout"));
+const EsimStrip = dynamic(() => import("@/components/EsimStrip"));
 import GuideTipsBadge from "@/components/GuideTipsBadge";
 import FeaturedGuides from "@/components/FeaturedGuides";
 import { Hibiscus, Starfish, PalmLeaf, Boat, StrawHat, Coral, Conch, Shell } from "@/components/Decorations";
