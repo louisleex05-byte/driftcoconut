@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Inline the small stylesheet into the HTML so it no longer blocks the first
+  // paint (and the hero image) with an extra request.
+  experimental: { inlineCss: true },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "**.agoda.net" },
