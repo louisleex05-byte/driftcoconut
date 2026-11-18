@@ -4,6 +4,11 @@ const nextConfig = {
   // paint (and the hero image) with an extra request.
   experimental: { inlineCss: true },
   images: {
+    // Fewer cache writes on Vercel Image Optimization: webp only, no 2048/3840
+    // widths (the hero still gets 750/828/1080/1200/1920), 30-day cache lifetime.
+    formats: ["image/webp"],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       { protocol: "https", hostname: "**.agoda.net" },
       { protocol: "https", hostname: "pix*.agoda.net" },
